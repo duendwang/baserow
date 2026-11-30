@@ -28,6 +28,7 @@ services:
       BASEROW_OPENAI_MODELS: ${BASEROW_OPENAI_MODELS}
     labels:
       - "traefik.enable=true"
+      # HTTP Routers
       - "traefik.http.routers.baserow.entrypoints=websecure"
       - "traefik.http.routers.baserow.rule=Host(`$DOMAIN`)"
       - "traefik.http.routers.baserow.tls.certresolver=http-challenge"
@@ -51,9 +52,12 @@ services:
     environment:
       ALLOW_EMPTY_PASSWORD: yes
       REDIS_PASSWORD: ${REDIS_PASSWORD:-redis}
+    volumes:
+      - redis:/bitnami/redis/data
 volumes:
   baserow:
   postgres:
+  redis:
 networks:
   default:
   traefik-proxy:
